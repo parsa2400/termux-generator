@@ -99,6 +99,7 @@ patch_bootstraps() {
 
     apply_patches "$TERMUX_APP_TYPE-patches/bootstrap-patches" termux-packages-main
 	    sed -i '/PACKAGES+=("nano")/d' termux-packages-main/scripts/build-bootstraps.sh
+		sed -i 's|^\([[:space:]]*\)if \[\[ "\${error}" != 0 \]\]; then$|\1for m in "https://distfiles.macports.org/${TERMUX_PKG_NAME}/${URL##*/}" "https://distcache.freebsd.org/ports-distfiles/${URL##*/}" "https://tarballs.nixos.org/sha256/${CHECKSUM}" "https://web.archive.org/web/2id_/${URL}"; do [[ $error != 0 ]] \&\& curl "${CURL_OPTIONS[@]}" --output "$TMPFILE" "$m" \&\& error=0; done\n&|' termux-packages-main/scripts/build/termux_download.sh
 
 	if [[ "$TERMUX_APP__USER_PATH" != "/data/data" ]]; then
 		replace_termux_user_path termux-packages-main "$TERMUX_APP__USER_PATH"
