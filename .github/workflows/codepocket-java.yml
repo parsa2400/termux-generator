@@ -1,0 +1,20 @@
+name: Build Java
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          unzip -q codepocket-app.zip
+          bash codepocket-app/java.sh
+      - uses: actions/upload-artifact@v4.6.0
+        with:
+          name: Java packages
+          path: termux-packages-main/output/*.deb
+          retention-days: 90
