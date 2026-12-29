@@ -18,6 +18,11 @@ jobs:
         run: |
           unzip -q codepocket-app.zip
           bash codepocket-app/build.sh
+      - name: Sign
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: bash codepocket-app/sign.sh CodePocket.apk
       - uses: actions/upload-artifact@v4.6.0
         with:
           name: CodePocket APK
